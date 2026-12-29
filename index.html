@@ -1,779 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AirwayBooking.me — Free Flight, Baggage & Travel Calculators</title>
-  <meta name="google-adsense-account" content="ca-pub-7037981775800208">
-  <meta name="description" content="Use free travel calculators from AirwayBooking.me to estimate baggage weight, compare flight and driving costs, plan for time-zone changes, and build a packing checklist." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://airwaybooking.me/" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="AirwayBooking.me | Flight, Baggage &amp; Travel Calculators" />
-  <meta property="og:description" content="Free travel calculators and practical airline baggage guidance." />
-  <meta property="og:url" content="https://airwaybooking.me/" />
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --success: #059669;
-      --success-bg: #ecfdf5;
-      --warn: #b45309;
-      --warn-bg: #fffbeb;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --radius: 12px;
-      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
-    .skip-link { position:absolute; left:12px; top:-60px; z-index:100; background:#fff; color:#0f172a; padding:10px 14px; border:2px solid var(--primary); border-radius:8px; }
-    .skip-link:focus { top:12px; }
-
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .nav-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand span { color: var(--primary); }
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-    nav a { color: var(--muted); }
-    nav a:hover { color: var(--primary); text-decoration: none; }
-
-    /* Layout */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 20px;
-    }
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 40px 30px;
-      margin-bottom: 28px;
-      box-shadow: var(--shadow);
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      color: #e0f2fe;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-    .hero p {
-      max-width: 720px;
-      color: #e2e8f0;
-      font-size: 1.03rem;
-      margin-bottom: 20px;
-    }
-    .hero-pills {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .hero-pills a {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .hero-pills a:hover { background: rgba(255, 255, 255, 0.24); text-decoration: none; }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-    }
-    .card h2 {
-      font-size: 1.38rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .card .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    label {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.96rem;
-      background: #ffffff;
-      color: var(--text);
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
-    }
-
-    /* Results */
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-    }
-    .stat {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-    .stat .v { font-size: 1.25rem; font-weight: 800; margin-top: 4px; color: var(--text); }
-    .status-box {
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .status-ok { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
-    .status-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
-    .status-bad { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-
-    /* Table */
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 640px;
-      font-size: 0.93rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      color: var(--text);
-    }
-    tr:last-child td { border-bottom: none; }
-
-    /* Checklist */
-    .checklist {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
-      margin: 18px 0;
-    }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.94rem;
-    }
-    .check-item input { width: auto; accent-color: var(--primary); }
-    .check-item.done span { text-decoration: line-through; color: var(--muted); }
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    button {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    button:hover { background: var(--primary-dark); }
-    button.secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    button.secondary:hover { background: #e2e8f0; }
-
-    /* Editorial / Guides */
-    .guide-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .guide-box h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .guide-box p, .guide-box li { font-size: 0.94rem; color: var(--muted); }
-    .guide-box ul { padding-left: 18px; margin-top: 8px; }
-    .guide-box li { margin-bottom: 6px; }
-
-    .disclaimer-bar {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-
-    footer {
-      background: #0f172a;
-      color: #cbd5e1;
-      margin-top: 40px;
-      padding: 34px 20px;
-    }
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    footer a { color: #7dd3fc; margin-right: 14px; font-size: 0.9rem; }
-    footer p { font-size: 0.88rem; color: #94a3b8; max-width: 560px; margin-top: 8px; }
-
-    .source-note { color:var(--muted); font-size:.86rem; margin-top:12px; }
-    .tool-note { background:#f8fafc; border-left:3px solid var(--primary); padding:11px 13px; border-radius:6px; color:var(--muted); font-size:.9rem; margin-top:14px; }
-    @media (max-width:640px) { .nav-wrap{align-items:flex-start;} nav{gap:10px 14px;font-size:.88rem;} .container{padding:18px 14px;} .hero{padding:28px 20px;} .card{padding:20px 16px;} }
-    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto;} *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;} }
-    @media print {
-      header, .hero, .no-print, footer { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: none; padding: 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirwayBooking.me — Free Flight, Baggage & Travel Calculators</title>
+<meta name="google-adsense-account" content="ca-pub-7037981775800208">
+<meta name="description" content="Use free travel calculators from AirwayBooking.me to estimate baggage weight, compare flight and driving costs, plan for time-zone changes, and build a packing checklist.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://airwaybooking.me/">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AirwayBooking.me | Flight, Baggage &amp; Travel Calculators">
+<meta property="og:description" content="Free travel calculators and practical airline baggage guidance.">
+<meta property="og:url" content="https://airwaybooking.me/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.65}
+a{color:#0284c7;text-decoration:none}
+header{background:#fff;border-bottom:1px solid #e2e8f0;padding:14px 20px}
+.wrap{max-width:1080px;margin:auto}
+.brand{font-weight:800;font-size:1.2rem;color:#0f172a;margin-right:24px}
+nav{display:inline}
+nav a{display:inline-block;margin-right:14px;color:#475569;font-weight:600}
+main{max-width:1120px;margin:auto;padding:24px 16px}
+.hero{background:linear-gradient(135deg,#0f172a,#0369a1);color:#fff;border-radius:18px;padding:36px 24px;margin-bottom:24px}
+.hero h1{line-height:1.2;margin-bottom:10px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px;margin-bottom:24px}
+.note{color:#475569;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{font-size:.88rem;font-weight:600;color:#475569}
+input,select{display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;background:#fff;color:#0f172a}
+.stat{background:#f1f5f9;border-radius:10px;padding:12px;font-size:.85rem}
+.stat b{display:block;font-size:1.2rem}
+.out{margin-top:18px}
+.msg{margin-top:14px;padding:12px;border-radius:8px;background:#ecfdf5;font-weight:600}
+.table{overflow-x:auto}
+table{width:100%;min-width:600px;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0}
+.check{display:flex;gap:8px;background:#f1f5f9;padding:10px;border-radius:8px}
+.check input{width:auto}
+.check:has(:checked) span{text-decoration:line-through}
+button{background:#0284c7;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:600;margin:14px 8px 0 0;cursor:pointer}
+footer{background:#0f172a;color:#cbd5e1;padding:28px 20px}
+footer a{color:#7dd3fc;margin-right:14px}
+@media print{header,.hero,footer,button,.card:not(#packing-tool){display:none}}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><div class="wrap"><a class="brand" href="/">AirwayBooking.me</a>
+<nav><a href="#baggage-tool">Tools</a><a href="#limits">Airline Limits</a><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></nav></div></header>
 
-<header>
-  <div class="nav-wrap">
-    <a class="brand" href="#main-content">Airway<span>Booking.me</span></a>
-    <nav>
-      <a href="#tools">Tools</a>
-      <a href="#limits">Airline Limits</a>
-      <a href="#guides">Guides</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="#privacy">Privacy Policy</a>
-    </nav>
-  </div>
-</header>
+<main>
+<section class="hero">
+<h1>Smart Flight, Baggage &amp; Trip Calculators</h1>
+<p>Estimate airline luggage limits, check jet lag between cities, compare flying with driving and build a printable packing list. No signup required. We are an independent information site and do not sell tickets.</p>
+</section>
 
-<main class="container" id="main-content">
-  <section class="hero">
-    <div class="badge">Free Browser-Based Travel Utilities &amp; Reference Guides</div>
-    <h1>Smart Flight, Baggage &amp; Trip Calculators</h1>
-    <p>Check airline luggage limits live, calculate city-to-city jet lag instantly, compare flying vs. driving costs, and build a printable packing checklist — no signup required. All calculations run locally in your browser.</p>
-    <div class="hero-pills">
-      <a href="#baggage-tool">Baggage Checker</a>
-      <a href="#jetlag-tool">Jet Lag Calculator</a>
-      <a href="#cost-tool">Flight vs. Drive</a>
-      <a href="#packing-tool">Packing List</a>
-      <a href="#guides">Airline Guides</a>
-    </div>
-  </section>
+<section class="card" id="baggage-tool">
+<h2>Airline Baggage Weight Estimator</h2>
+<p class="note">A general estimate, not a live lookup. Checked bags may cost extra. Confirm your allowance with your airline.</p>
+<div class="grid">
+<label>Airline<select id="airline">
+<option value="23,32">Delta Air Lines</option><option value="23,32">United Airlines</option><option value="23,32">American Airlines</option><option value="23,32">British Airways</option><option value="25,40">Emirates</option><option value="25,40">Qatar Airways</option><option value="20,20">Ryanair (20 kg paid bag)</option>
+</select></label>
+<label>Cabin<select id="cabin"><option value="0">Economy</option><option value="1">Business / First</option></select></label>
+<label>Unit<select id="unit"><option value="1">Kilograms</option><option value="0.453592">Pounds</option></select></label>
+<label>Your bag weight<input type="number" id="weight" value="21.5" min="0" step="0.1"></label>
+</div>
+<div class="msg" id="bagMsg"></div>
+</section>
 
-  <div class="disclaimer-bar">
-    <strong>Important Notice:</strong> AirwayBooking.me is an independent, free travel calculator and informational resource. We do <strong>not</strong> sell airline tickets, process flight reservations, or operate a booking call center. Always verify final baggage rules and fees directly on your airline e-ticket before departure.
-  </div>
+<section class="card" id="jetlag-tool">
+<h2>Jet Lag &amp; Time Zone Calculator</h2>
+<p class="note">Uses fixed time differences and does not adjust for daylight saving time.</p>
+<div class="grid">
+<label>Departure city<select id="dep"></select></label>
+<label>Arrival city<select id="arr"></select></label>
+<label>Departure local time<input type="time" id="time" value="20:30"></label>
+<label>Flight hours<input type="number" id="dur" value="7" min="0.5" max="24" step="0.5"></label>
+</div>
+<div class="msg" id="jetMsg"></div>
+</section>
 
-  <!-- TOOL 1: Baggage Checker -->
-  <section class="card" id="tools">
-    <div id="baggage-tool">
-      <h2>Airline Baggage Weight Estimator</h2>
-      <p class="subtitle">Choose an airline and cabin, then enter your bag weight to compare it with an indicative allowance.</p>
-      <p class="tool-note">This is a general estimate, not a live airline lookup. Baggage rules can vary by route, ticket type, frequent-flyer status and operating carrier. Check your booking confirmation and the airline website before travelling.</p>
-      <div class="grid-3">
-        <div class="field">
-          <label for="airlineSelect">Airline</label>
-          <select id="airlineSelect">
-            <option value="delta">Delta Air Lines (Economy: 23 kg / 50 lbs)</option>
-            <option value="united">United Airlines (Economy: 23 kg / 50 lbs)</option>
-            <option value="aa">American Airlines (Economy: 23 kg / 50 lbs)</option>
-            <option value="ba">British Airways (Economy: 23 kg / 51 lbs)</option>
-            <option value="emirates">Emirates (Saver/Flex: 25–30 kg)</option>
-            <option value="qatar">Qatar Airways (Economy: 25 kg)</option>
-            <option value="ryanair">Ryanair (Checked Standard: 20 kg)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cabinSelect">Cabin Class</label>
-          <select id="cabinSelect">
-            <option value="economy">Economy</option>
-            <option value="business">Business / First Class</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="unitSelect">Weight Unit</label>
-          <select id="unitSelect">
-            <option value="kg">Kilograms (kg)</option>
-            <option value="lbs">Pounds (lbs)</option>
-          </select>
-        </div>
-      </div>
+<section class="card" id="cost-tool">
+<h2>Flight vs. Road Trip Cost Comparison</h2>
+<p class="note">Compare estimated round-trip costs.</p>
+<div class="grid">
+<label>One-way miles<input type="number" id="miles" value="420" min="0"></label>
+<label>Miles per gallon<input type="number" id="mpg" value="28" min="1"></label>
+<label>Gas price ($/gallon)<input type="number" id="gas" value="3.50" min="0" step="0.05"></label>
+<label>Hotel / tolls ($)<input type="number" id="extra" value="135" min="0"></label>
+<label>Round-trip ticket ($/person)<input type="number" id="ticket" value="265" min="0"></label>
+<label>Parking / bags ($ total)<input type="number" id="fees" value="85" min="0"></label>
+<label>Travelers<input type="number" id="people" value="2" min="1"></label>
+</div>
+<div class="msg" id="costMsg"></div>
+</section>
 
-      <div class="grid-2" style="margin-top:16px;">
-        <div class="field">
-          <label for="bagWeight">Your Bag Weight</label>
-          <input type="number" id="bagWeight" value="21.5" step="0.1" min="0" />
-        </div>
-      </div>
+<section class="card" id="packing-tool">
+<h2>Packing Checklist</h2>
+<p class="note">Choose your trip, then tick items as you pack.</p>
+<div class="grid">
+<label>Days<input type="number" id="days" value="5" min="1" max="30"></label>
+<label>Weather<select id="weather"><option value="Light jacket or hoodie">Mild</option><option value="Sunglasses, sunscreen and swimwear">Hot</option><option value="Winter coat, gloves and hat">Cold</option></select></label>
+<label>Trip type<select id="trip"><option value="">Leisure</option><option value="Laptop, charger and formal clothes">Business</option></select></label>
+</div>
+<div class="grid out" id="list"></div>
+<button onclick="window.print()">Print checklist</button><button onclick="pack()">Reset checks</button>
+</section>
 
-      <div class="result-grid">
-        <div class="stat"><div class="k">Weight (kg)</div><div class="v" id="outKg">21.5 kg</div></div>
-        <div class="stat"><div class="k">Weight (lbs)</div><div class="v" id="outLbs">47.4 lbs</div></div>
-        <div class="stat"><div class="k">Example Allowance</div><div class="v" id="outLimit">23.0 kg</div></div>
-        <div class="stat"><div class="k">Cabin Carry-On</div><div class="v" id="outCarry">No strict weight</div></div>
-      </div>
-      <div class="status-box status-ok" id="bagStatus">Good to go! You have 1.5 kg (3.3 lbs) remaining before the limit.</div>
-    </div>
-  </section>
-
-  <!-- TOOL 2: Jet Lag -->
-  <section class="card" id="jetlag-tool">
-    <h2>City-to-City Jet Lag &amp; Time Zone Calculator</h2>
-    <p class="subtitle">No UTC math needed — pick your departure and arrival cities to estimate arrival time and recovery days.</p>
-    <div class="grid-2">
-      <div class="field">
-        <label for="depCity">Departure City</label>
-        <select id="depCity"></select>
-      </div>
-      <div class="field">
-        <label for="arrCity">Arrival City</label>
-        <select id="arrCity"></select>
-      </div>
-      <div class="field">
-        <label for="depTime">Departure Local Time (24h)</label>
-        <input type="time" id="depTime" value="20:30" />
-      </div>
-      <div class="field">
-        <label for="flightDur">Flight Duration (hours)</label>
-        <input type="number" id="flightDur" value="7" step="0.5" min="0.5" max="24" />
-      </div>
-    </div>
-
-    <div class="result-grid">
-      <div class="stat"><div class="k">Time Difference</div><div class="v" id="jlDiff">+5 hrs</div></div>
-      <div class="stat"><div class="k">Direction</div><div class="v" id="jlDir">Eastbound</div></div>
-      <div class="stat"><div class="k">Est. Adjustment</div><div class="v" id="jlDays">~5 days</div></div>
-      <div class="stat"><div class="k">Arrival Local Time</div><div class="v" id="jlArr">08:30 (+1d)</div></div>
-    </div>
-    <div class="status-box status-warn" id="jlTip">Eastbound tip: Try sleeping early on the flight and get 20–30 minutes of morning sunlight upon arrival.</div>
-  </section>
-
-  <!-- TOOL 3: Flight vs Drive -->
-  <section class="card" id="cost-tool">
-    <h2>Flight vs. Road Trip True Cost Comparison</h2>
-    <p class="subtitle">Compare total round-trip costs including gas, hotels, tolls, airport parking, checked bags, and airfare.</p>
-    <div class="grid-3">
-      <div class="field"><label for="distMiles">One-Way Distance (miles)</label><input type="number" id="distMiles" value="420" min="10" /></div>
-      <div class="field"><label for="mpg">Car Fuel Economy (MPG)</label><input type="number" id="mpg" value="28" min="5" /></div>
-      <div class="field"><label for="gasPrice">Gas Price ($ / gallon)</label><input type="number" id="gasPrice" value="3.50" step="0.05" min="0" /></div>
-      <div class="field"><label for="driveExtra">Drive Hotel / Tolls ($)</label><input type="number" id="driveExtra" value="135" min="0" /></div>
-      <div class="field"><label for="ticketPrice">Round-Trip Ticket ($ / person)</label><input type="number" id="ticketPrice" value="265" min="0" /></div>
-      <div class="field"><label for="flyExtra">Airport Parking / Bags ($ total)</label><input type="number" id="flyExtra" value="85" min="0" /></div>
-      <div class="field"><label for="travelers">Travelers</label><input type="number" id="travelers" value="2" min="1" max="12" /></div>
-    </div>
-
-    <div class="result-grid">
-      <div class="stat"><div class="k">Total Driving Cost</div><div class="v" id="driveCost">$240</div></div>
-      <div class="stat"><div class="k">Total Flying Cost</div><div class="v" id="flyCost">$615</div></div>
-      <div class="stat"><div class="k">Cheaper Option</div><div class="v" id="cheaperOpt">Driving</div></div>
-      <div class="stat"><div class="k">Total Savings</div><div class="v" id="totalSave">$375</div></div>
-    </div>
-  </section>
-
-  <!-- TOOL 4: Packing List -->
-  <section class="card" id="packing-tool">
-    <h2>Smart Packing Checklist Generator</h2>
-    <p class="subtitle">Choose your trip length, climate, and travel type to generate a printable, tickable checklist.</p>
-    <div class="grid-3">
-      <div class="field"><label for="tripDays">Trip Length (Days)</label><input type="number" id="tripDays" value="5" min="1" max="30" /></div>
-      <div class="field">
-        <label for="weather">Weather</label>
-        <select id="weather">
-          <option value="mild">Mild / Spring</option>
-          <option value="hot">Hot / Beach</option>
-          <option value="cold">Cold / Winter</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="tripType">Trip Type</label>
-        <select id="tripType">
-          <option value="leisure">Leisure / Vacation</option>
-          <option value="business">Business / Work</option>
-        </select>
-      </div>
-    </div>
-    <div class="checklist" id="checklist"></div>
-    <div class="btn-row no-print">
-      <button onclick="window.print()">Print Checklist</button>
-      <button class="secondary" id="resetChecks">Reset Checks</button>
-    </div>
-  </section>
-
-  <!-- AIRLINE LIMITS TABLE -->
-  <section class="card" id="limits">
-    <h2>Quick Airline Baggage Allowance Guide</h2>
-    <p class="subtitle">Illustrative reference values for selected carriers. Allowances are not universal and may differ by route, fare family and ticket conditions.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Airline</th>
-            <th>Economy Checked Limit</th>
-            <th>Business / First</th>
-            <th>Max Linear Size</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Delta Air Lines</td><td>23 kg (50 lbs)</td><td>32 kg (70 lbs)</td><td>62 in (158 cm)</td></tr>
-          <tr><td>United Airlines</td><td>23 kg (50 lbs)</td><td>32 kg (70 lbs)</td><td>62 in (158 cm)</td></tr>
-          <tr><td>American Airlines</td><td>23 kg (50 lbs)</td><td>32 kg (70 lbs)</td><td>62 in (158 cm)</td></tr>
-          <tr><td>British Airways</td><td>23 kg (51 lbs)</td><td>32 kg (70 lbs)</td><td>90 × 75 × 43 cm</td></tr>
-          <tr><td>Emirates</td><td>25–30 kg (by fare)</td><td>40 kg (weight concept)</td><td>150 cm / 300 cm total</td></tr>
-          <tr><td>Qatar Airways</td><td>25 kg (Economy Classic)</td><td>40 kg</td><td>158 cm total</td></tr>
-          <tr><td>Ryanair</td><td>20 kg (paid add-on)</td><td>N/A</td><td>80 × 120 × 120 cm</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- EXPANDED EDITORIAL GUIDES -->
-  <section class="card" id="guides">
-    <h2>In-Depth Airline Baggage &amp; Travel Guides</h2>
-    <p class="subtitle">Practical advice to avoid surprise airport fees, understand fare classes, and pack smarter on US and international flights.</p>
-
-    <div class="grid-3">
-      <article class="guide-box" id="delta-guide">
-        <h3>Delta, United &amp; American (US Carriers)</h3>
-        <p>Many standard economy fares on US domestic routes include a checked-bag allowance around 50 lbs (23 kg), with a common maximum linear dimension of 62 inches (158 cm). The exact allowance and fees depend on the airline, route and fare.</p>
-        <ul>
-          <li><strong>Basic Economy vs. Main Cabin:</strong> United Basic Economy restricts full-size carry-ons on most domestic routes, whereas Delta and American still permit one overhead bag plus a personal item.</li>
-          <li><strong>Gate-check tip:</strong> Shift dense electronics, chargers, shoes, and laptops into your personal backpack to drop a 53 lb suitcase under 50 lbs at the counter.</li>
-        </ul>
-      </article>
-
-      <article class="guide-box" id="emirates-guide">
-        <h3>Emirates &amp; Qatar Airways (Weight vs. Piece)</h3>
-        <p>Some international routes use a <strong>weight concept</strong> (a combined weight allowance), while others use a <strong>piece concept</strong> (a specified number of bags with per-bag limits). The applicable system is route- and fare-dependent.</p>
-        <ul>
-          <li><strong>Single-piece limit:</strong> Many airlines restrict individual checked bags to 32 kg (70 lbs), but confirm the operating carrier’s rule for your itinerary.</li>
-          <li><strong>Cabin baggage:</strong> Cabin-bag weight and size limits differ by carrier, route and fare. Check the current cabin-baggage page for your airline.</li>
-        </ul>
-      </article>
-
-      <article class="guide-box">
-        <h3>How to Avoid Overweight Fees &amp; Beat Jet Lag</h3>
-        <p>A $15 digital luggage scale at home pays for itself on a single trip. Weigh bags fully packed including straps, wheels, and souvenirs.</p>
-        <ul>
-          <li><strong>When driving beats flying:</strong> For trips under 400 miles with 2+ travelers, driving is frequently cheaper once checked bags, airport parking, and rideshares are added to the ticket price.</li>
-          <li><strong>Eastbound jet lag rule:</strong> Expect roughly one day of adjustment per hour of time zone shifted eastward. Hydrate steadily, skip late caffeine, and seek morning sunlight upon arrival.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="card" id="about">
-    <h2>About AirwayBooking.me</h2>
-    <p>AirwayBooking.me was created to give everyday travelers fast, accurate, signup-free tools for planning flights, checking airline baggage limits, estimating jet lag recovery, and comparing road trips against airfare.</p>
-    <p style="margin-top:10px; color:var(--muted);">Every calculator runs 100% locally in your web browser using client-side JavaScript. We do not sell flight tickets, act as a travel agency, or store your personal trip inputs on external servers. Reference tables are compiled from published carrier policies and updated periodically—always double-check your specific fare conditions on your airline's official confirmation email before heading to the airport.</p>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="card" id="contact">
-    <h2>Contact Us</h2>
-    <p class="subtitle">Have a correction for an airline baggage limit, a tool suggestion, or a partnership inquiry?</p>
-    <p><strong>Email:</strong> <a href="mailto:support@airwaybooking.me">support@airwaybooking.me</a></p>
-    <p style="margin-top:8px; color:var(--muted);">We review airline data updates and reader feedback regularly and typically respond within 2–3 business days.</p>
-  </section>
-
-  <!-- PRIVACY POLICY & TERMS -->
-  <section class="card" id="privacy">
-    <h2>Privacy Policy &amp; Terms of Use</h2>
-    <p class="subtitle">Last updated: December 30, 2026</p>
-
-    <h3 style="font-size:1.02rem; margin:12px 0 6px;">1. Local Processing &amp; Data Collection</h3>
-    <p style="color:var(--muted); font-size:0.94rem;">All interactive tools on AirwayBooking.me (baggage checks, time zone math, cost comparisons, and packing checklists) run strictly inside your browser. We do not collect, transmit, or store the trip details, weights, or itineraries you enter.</p>
-
-    <h3 style="font-size:1.02rem; margin:16px 0 6px;">2. Cookies &amp; Third-Party Advertising (Google AdSense)</h3>
-    <p style="color:var(--muted); font-size:0.94rem;">Third-party advertising providers, including Google, may use cookies or similar technologies to deliver and measure ads. Depending on your location and applicable law, you may be asked to make or change advertising-consent choices. You can review Google advertising controls at <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center</a> and learn about industry choices at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>. Review this notice to ensure it accurately describes the services and consent tools actually used on this website.</p>
-
-    <h3 style="font-size:1.02rem; margin:16px 0 6px;">3. Accuracy &amp; Liability Disclaimer</h3>
-    <p style="color:var(--muted); font-size:0.94rem;">AirwayBooking.me provides general informational tools and estimates only. Airline baggage allowances, overweight fees, fuel prices, and ticket costs change without notice. We make no warranties regarding completeness or real-time accuracy, and we are not liable for airport fees, missed flights, or travel expenses incurred from relying on these calculators.</p>
-  </section>
+<section class="card" id="limits">
+<h2>Quick Airline Baggage Guide</h2>
+<p class="note">Indicative weights per checked bag or allowance. These are limits, not a promise of free baggage.</p>
+<div class="table"><table>
+<tr><th>Airline</th><th>Economy</th><th>Business / First</th></tr>
+<tr><td>Delta, United, American</td><td>23 kg (50 lb)</td><td>32 kg (70 lb)</td></tr>
+<tr><td>British Airways</td><td>23 kg (51 lb)</td><td>32 kg (70 lb)</td></tr>
+<tr><td>Emirates</td><td>25–30 kg, varies by fare and route</td><td>40 kg, varies by route</td></tr>
+<tr><td>Qatar Airways</td><td>25 kg, varies by fare and route</td><td>40 kg</td></tr>
+<tr><td>Ryanair</td><td>20 kg (paid add-on)</td><td>Not offered</td></tr>
+</table></div>
+<p class="note"><a href="/guides.html">Read our baggage and travel guides</a></p>
+</section>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div>
-      <strong style="color:#fff; font-size:1.05rem;">AirwayBooking.me</strong>
-      <p>© 2026 AirwayBooking.me — Free Travel, Flight &amp; Baggage Calculators. Independent utility site; not affiliated with any airline or booking call center.</p>
-    </div>
-    <div>
-      <a href="#tools">Tools</a>
-      <a href="#limits">Airline Limits</a>
-      <a href="#guides">Guides</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="#privacy">Privacy Policy</a>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap">
+<a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a>
+<p>© 2026 AirwayBooking.me. Independent site, not affiliated with any airline.</p>
+</div></footer>
 
 <script>
-  // --- Tool 1: Baggage Checker ---
-  const airlines = {
-    delta:    { econ: 23, biz: 32, carry: "No strict weight" },
-    united:   { econ: 23, biz: 32, carry: "No strict weight" },
-    aa:       { econ: 23, biz: 32, carry: "No strict weight" },
-    ba:       { econ: 23, biz: 32, carry: "23 kg max" },
-    emirates: { econ: 25, biz: 40, carry: "7 kg max" },
-    qatar:    { econ: 25, biz: 40, carry: "7 kg max" },
-    ryanair:  { econ: 20, biz: 20, carry: "10 kg (priority)" }
-  };
-
-  function updateBaggage() {
-    const code = document.getElementById("airlineSelect").value;
-    const cabin = document.getElementById("cabinSelect").value;
-    const unit = document.getElementById("unitSelect").value;
-    const rawValue = parseFloat(document.getElementById("bagWeight").value);
-    const raw = Number.isFinite(rawValue) ? Math.max(0, rawValue) : 0;
-
-    const kg = unit === "kg" ? raw : raw * 0.453592;
-    const lbs = kg / 0.453592;
-    const limitKg = cabin === "economy" ? airlines[code].econ : airlines[code].biz;
-    const limitLbs = limitKg / 0.453592;
-    const diffKg = limitKg - kg;
-
-    document.getElementById("outKg").textContent = kg.toFixed(1) + " kg";
-    document.getElementById("outLbs").textContent = lbs.toFixed(1) + " lbs";
-    document.getElementById("outLimit").textContent = limitKg.toFixed(1) + " kg";
-    document.getElementById("outCarry").textContent = airlines[code].carry;
-
-    const box = document.getElementById("bagStatus");
-    if (diffKg >= 0) {
-      box.className = "status-box status-ok";
-      box.textContent = `Good to go! You have ${diffKg.toFixed(1)} kg (${(diffKg / 0.453592).toFixed(1)} lbs) remaining before the limit.`;
-    } else if (diffKg >= -2) {
-      box.className = "status-box status-warn";
-      box.textContent = `Slightly over by ${Math.abs(diffKg).toFixed(1)} kg (${(Math.abs(diffKg) / 0.453592).toFixed(1)} lbs). Move a heavy item into your personal bag.`;
-    } else {
-      box.className = "status-box status-bad";
-      box.textContent = `Overweight by ${Math.abs(diffKg).toFixed(1)} kg (${(Math.abs(diffKg) / 0.453592).toFixed(1)} lbs). Expect excess baggage fees unless repacked.`;
-    }
-  }
-  ["airlineSelect", "cabinSelect", "unitSelect", "bagWeight"].forEach(id => {
-    document.getElementById(id).addEventListener("input", updateBaggage);
-  });
-
-  // --- Tool 2: Jet Lag Calculator ---
-  const cities = [
-    ["New York (JFK) — EST", -5],
-    ["Los Angeles (LAX) — PST", -8],
-    ["Chicago (ORD) — CST", -6],
-    ["Toronto (YYZ) — EST", -5],
-    ["London (LHR) — GMT", 0],
-    ["Paris / Frankfurt — CET", 1],
-    ["Dubai (DXB) — GST", 4],
-    ["Islamabad / Lahore (ISB/LHE) — PKT", 5],
-    ["Riyadh / Jeddah — AST", 3],
-    ["Singapore (SIN) — SGT", 8],
-    ["Tokyo (HND) — JST", 9],
-    ["Sydney (SYD) — AEDT", 11]
-  ];
-
-  const depSel = document.getElementById("depCity");
-  const arrSel = document.getElementById("arrCity");
-  cities.forEach(([name, off], i) => {
-    depSel.add(new Option(name, off, i === 0, i === 0));
-    arrSel.add(new Option(name, off, i === 4, i === 4));
-  });
-
-  function updateJetLag() {
-    const depOff = parseFloat(depSel.value);
-    const arrOff = parseFloat(arrSel.value);
-    const diff = arrOff - depOff;
-    const dur = parseFloat(document.getElementById("flightDur").value) || 0;
-    const [hh, mm] = (document.getElementById("depTime").value || "20:30").split(":").map(Number);
-
-    const totalMins = hh * 60 + mm + Math.round((dur + diff) * 60);
-    const dayShift = Math.floor(totalMins / 1440);
-    const modMins = ((totalMins % 1440) + 1440) % 1440;
-    const arrH = String(Math.floor(modMins / 60)).padStart(2, "0");
-    const arrM = String(modMins % 60).padStart(2, "0");
-    const dayTag = dayShift > 0 ? ` (+${dayShift}d)` : dayShift < 0 ? ` (${dayShift}d)` : "";
-
-    document.getElementById("jlDiff").textContent = (diff >= 0 ? "+" : "") + diff + " hrs";
-    document.getElementById("jlDir").textContent = diff > 0 ? "Eastbound" : diff < 0 ? "Westbound" : "Same Zone";
-    document.getElementById("jlDays").textContent = diff === 0 ? "0 days" : `~${Math.max(1, Math.abs(diff))} days`;
-    document.getElementById("jlArr").textContent = `${arrH}:${arrM}${dayTag}`;
-
-    const tip = document.getElementById("jlTip");
-    if (diff > 0) {
-      tip.textContent = "Eastbound tip: Try sleeping early on the flight and get 20–30 minutes of morning sunlight upon arrival.";
-    } else if (diff < 0) {
-      tip.textContent = "Westbound tip: Stay awake until local evening and avoid long afternoon naps on arrival day.";
-    } else {
-      tip.textContent = "No time zone shift! Focus on hydration and stretching during the flight.";
-    }
-  }
-  ["depCity", "arrCity", "depTime", "flightDur"].forEach(id => {
-    document.getElementById(id).addEventListener("input", updateJetLag);
-  });
-
-  // --- Tool 3: Flight vs Drive ---
-  function updateCost() {
-    const dist = parseFloat(document.getElementById("distMiles").value) || 0;
-    const mpg = Math.max(1, parseFloat(document.getElementById("mpg").value) || 28);
-    const gas = parseFloat(document.getElementById("gasPrice").value) || 0;
-    const driveExtra = parseFloat(document.getElementById("driveExtra").value) || 0;
-    const ticket = parseFloat(document.getElementById("ticketPrice").value) || 0;
-    const flyExtra = parseFloat(document.getElementById("flyExtra").value) || 0;
-    const people = Math.max(1, parseInt(document.getElementById("travelers").value, 10) || 1);
-
-    const driveTotal = ((dist * 2) / mpg) * gas + driveExtra;
-    const flyTotal = ticket * people + flyExtra;
-    const save = Math.abs(flyTotal - driveTotal);
-
-    document.getElementById("driveCost").textContent = "$" + Math.round(driveTotal);
-    document.getElementById("flyCost").textContent = "$" + Math.round(flyTotal);
-    document.getElementById("cheaperOpt").textContent = driveTotal <= flyTotal ? "Driving" : "Flying";
-    document.getElementById("totalSave").textContent = driveTotal === flyTotal ? "$0 (same cost)" : "$" + Math.round(save) + " difference";
-  }
-  ["distMiles", "mpg", "gasPrice", "driveExtra", "ticketPrice", "flyExtra", "travelers"].forEach(id => {
-    document.getElementById(id).addEventListener("input", updateCost);
-  });
-
-  // --- Tool 4: Packing Checklist ---
-  function buildChecklist() {
-    const days = Math.max(1, parseInt(document.getElementById("tripDays").value, 10) || 5);
-    const weather = document.getElementById("weather").value;
-    const type = document.getElementById("tripType").value;
-
-    const items = [
-      "Passport / Photo ID & Boarding Pass",
-      "Phone Charger & Power Bank",
-      `${days}x Socks & Underwear`,
-      `${days}x Tops / Shirts`,
-      "Toiletries & Medications",
-      "Reusable Water Bottle",
-      "Comfortable Walking Shoes"
-    ];
-    if (weather === "mild") items.push("Light Jacket / Hoodie");
-    if (weather === "hot") items.push("Sunglasses, Sunscreen & Swimwear");
-    if (weather === "cold") items.push("Heavy Winter Coat, Gloves & Beanie");
-    if (type === "business") items.push("Laptop, Charger & Formal Attire");
-
-    const wrap = document.getElementById("checklist");
-    wrap.innerHTML = "";
-    items.forEach(text => {
-      const label = document.createElement("label");
-      label.className = "check-item";
-      label.innerHTML = `<input type="checkbox" /> <span></span>`;
-      label.querySelector("span").textContent = text;
-      label.querySelector("input").addEventListener("change", (e) => {
-        label.classList.toggle("done", e.target.checked);
-      });
-      wrap.appendChild(label);
-    });
-  }
-  ["tripDays", "weather", "tripType"].forEach(id => {
-    document.getElementById(id).addEventListener("input", buildChecklist);
-  });
-  document.getElementById("resetChecks").addEventListener("click", () => {
-    document.querySelectorAll("#checklist input[type='checkbox']").forEach(cb => {
-      cb.checked = false;
-      cb.closest(".check-item").classList.remove("done");
-    });
-  });
-
-  // Init
-  updateBaggage();
-  updateJetLag();
-  updateCost();
-  buildChecklist();
+const $=id=>document.getElementById(id), num=id=>Math.max(0,parseFloat($(id).value)||0);
+function bag(){
+  const limit=+$("airline").value.split(",")[$("cabin").value];
+  const d=limit-num("weight")*$("unit").value;
+  $("bagMsg").textContent=`Example limit ${limit} kg. You are ${Math.abs(d).toFixed(1)} kg ${d>=0?"under":"over"} it.`;
+}
+[["New York",-5],["Los Angeles",-8],["Chicago",-6],["Toronto",-5],["London",0],["Paris / Frankfurt",1],["Dubai",4],["Islamabad / Lahore",5],["Riyadh / Jeddah",3],["Singapore",8],["Tokyo",9],["Sydney",11]].forEach(([n,o],i)=>{
+  $("dep").add(new Option(n,o,i==0,i==0));
+  $("arr").add(new Option(n,o,i==4,i==4));
+});
+function jet(){
+  const diff=$("arr").value-$("dep").value;
+  const [h,m]=($("time").value||"20:30").split(":").map(Number);
+  const t=h*60+m+Math.round((num("dur")+diff)*60), day=Math.floor(t/1440), x=((t%1440)+1440)%1440;
+  const clock=String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+  $("jetMsg").textContent=`Arrival ${clock}${day?` (${day>0?"+":""}${day} day)`:""}. Time difference ${diff>0?"+":""}${diff} hours. Rough adjustment: ${Math.abs(diff)} days.`;
+}
+function cost(){
+  const drive=num("miles")*2/Math.max(1,num("mpg"))*num("gas")+num("extra");
+  const fly=num("ticket")*Math.max(1,num("people"))+num("fees");
+  $("costMsg").textContent=`Driving $${Math.round(drive)}, flying $${Math.round(fly)}. ${drive<=fly?"Driving":"Flying"} is cheaper by $${Math.round(Math.abs(fly-drive))}.`;
+}
+function pack(){
+  const n=Math.max(1,num("days"));
+  const items=["Passport / ID and boarding pass","Phone charger and power bank",`${n}x socks and underwear`,`${n}x tops`,"Toiletries and medicines","Water bottle","Walking shoes",$("weather").value,$("trip").value].filter(Boolean);
+  $("list").innerHTML=items.map(i=>`<label class="check"><input type="checkbox"><span>${i}</span></label>`).join("");
+}
+[["baggage-tool",bag],["jetlag-tool",jet],["cost-tool",cost],["packing-tool",pack]].forEach(([id,f])=>{$(id).addEventListener("input",e=>{if(e.target.type!="checkbox")f()});f()});
 </script>
 </body>
 </html>
