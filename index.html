@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AirwayBooking.me — Free Flight, Baggage & Travel Calculators</title>
   <meta name="google-adsense-account" content="ca-pub-7037981775800208">
-  <meta name="description" content="Free browser-based travel utilities: live airline baggage limit checker, city-to-city jet lag calculator, flight vs. driving cost comparison, packing checklist, and airline baggage guides." />
+  <meta name="description" content="Use free travel calculators from AirwayBooking.me to estimate baggage weight, compare flight and driving costs, plan for time-zone changes, and build a packing checklist." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://airwaybooking.me/" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AirwayBooking.me | Flight, Baggage &amp; Travel Calculators" />
+  <meta property="og:description" content="Free travel calculators and practical airline baggage guidance." />
+  <meta property="og:url" content="https://airwaybooking.me/" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -39,6 +44,9 @@
 
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+    .skip-link { position:absolute; left:12px; top:-60px; z-index:100; background:#fff; color:#0f172a; padding:10px 14px; border:2px solid var(--primary); border-radius:8px; }
+    .skip-link:focus { top:12px; }
 
     /* Header */
     header {
@@ -303,6 +311,10 @@
     footer a { color: #7dd3fc; margin-right: 14px; font-size: 0.9rem; }
     footer p { font-size: 0.88rem; color: #94a3b8; max-width: 560px; margin-top: 8px; }
 
+    .source-note { color:var(--muted); font-size:.86rem; margin-top:12px; }
+    .tool-note { background:#f8fafc; border-left:3px solid var(--primary); padding:11px 13px; border-radius:6px; color:var(--muted); font-size:.9rem; margin-top:14px; }
+    @media (max-width:640px) { .nav-wrap{align-items:flex-start;} nav{gap:10px 14px;font-size:.88rem;} .container{padding:18px 14px;} .hero{padding:28px 20px;} .card{padding:20px 16px;} }
+    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto;} *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;} }
     @media print {
       header, .hero, .no-print, footer { display: none !important; }
       body { background: #fff; }
@@ -311,10 +323,11 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header>
   <div class="nav-wrap">
-    <a class="brand" href="#top">Airway<span>Booking.me</span></a>
+    <a class="brand" href="#main-content">Airway<span>Booking.me</span></a>
     <nav>
       <a href="#tools">Tools</a>
       <a href="#limits">Airline Limits</a>
@@ -326,7 +339,7 @@
   </div>
 </header>
 
-<main class="container" id="top">
+<main class="container" id="main-content">
   <section class="hero">
     <div class="badge">Free Browser-Based Travel Utilities &amp; Reference Guides</div>
     <h1>Smart Flight, Baggage &amp; Trip Calculators</h1>
@@ -347,8 +360,9 @@
   <!-- TOOL 1: Baggage Checker -->
   <section class="card" id="tools">
     <div id="baggage-tool">
-      <h2>Live Airline Baggage Limit Checker</h2>
-      <p class="subtitle">Select your airline, cabin class, and bag weight — results update automatically as you type.</p>
+      <h2>Airline Baggage Weight Estimator</h2>
+      <p class="subtitle">Choose an airline and cabin, then enter your bag weight to compare it with an indicative allowance.</p>
+      <p class="tool-note">This is a general estimate, not a live airline lookup. Baggage rules can vary by route, ticket type, frequent-flyer status and operating carrier. Check your booking confirmation and the airline website before travelling.</p>
       <div class="grid-3">
         <div class="field">
           <label for="airlineSelect">Airline</label>
@@ -388,7 +402,7 @@
       <div class="result-grid">
         <div class="stat"><div class="k">Weight (kg)</div><div class="v" id="outKg">21.5 kg</div></div>
         <div class="stat"><div class="k">Weight (lbs)</div><div class="v" id="outLbs">47.4 lbs</div></div>
-        <div class="stat"><div class="k">Airline Limit</div><div class="v" id="outLimit">23.0 kg</div></div>
+        <div class="stat"><div class="k">Example Allowance</div><div class="v" id="outLimit">23.0 kg</div></div>
         <div class="stat"><div class="k">Cabin Carry-On</div><div class="v" id="outCarry">No strict weight</div></div>
       </div>
       <div class="status-box status-ok" id="bagStatus">Good to go! You have 1.5 kg (3.3 lbs) remaining before the limit.</div>
@@ -481,7 +495,7 @@
   <!-- AIRLINE LIMITS TABLE -->
   <section class="card" id="limits">
     <h2>Quick Airline Baggage Allowance Guide</h2>
-    <p class="subtitle">Standard checked bag limits for popular US and international carriers. Reference data last reviewed: December 2026.</p>
+    <p class="subtitle">Illustrative reference values for selected carriers. Allowances are not universal and may differ by route, fare family and ticket conditions.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -513,7 +527,7 @@
     <div class="grid-3">
       <article class="guide-box" id="delta-guide">
         <h3>Delta, United &amp; American (US Carriers)</h3>
-        <p>Most standard US domestic checked bags max out at 50 lbs (23 kg) and 62 linear inches (length + width + height). Crossing 51 lbs typically triggers an overweight charge of $100 or more each way.</p>
+        <p>Many standard economy fares on US domestic routes include a checked-bag allowance around 50 lbs (23 kg), with a common maximum linear dimension of 62 inches (158 cm). The exact allowance and fees depend on the airline, route and fare.</p>
         <ul>
           <li><strong>Basic Economy vs. Main Cabin:</strong> United Basic Economy restricts full-size carry-ons on most domestic routes, whereas Delta and American still permit one overhead bag plus a personal item.</li>
           <li><strong>Gate-check tip:</strong> Shift dense electronics, chargers, shoes, and laptops into your personal backpack to drop a 53 lb suitcase under 50 lbs at the counter.</li>
@@ -522,10 +536,10 @@
 
       <article class="guide-box" id="emirates-guide">
         <h3>Emirates &amp; Qatar Airways (Weight vs. Piece)</h3>
-        <p>Long-haul Middle Eastern carriers often apply the <strong>weight concept</strong> on flights outside the Americas (e.g., 25–30 kg total across pieces) and the <strong>piece concept</strong> (two 23 kg bags) on routes to and from the US and Canada.</p>
+        <p>Some international routes use a <strong>weight concept</strong> (a combined weight allowance), while others use a <strong>piece concept</strong> (a specified number of bags with per-bag limits). The applicable system is route- and fare-dependent.</p>
         <ul>
-          <li><strong>Single-piece cap:</strong> No individual checked bag may exceed 32 kg (70 lbs) due to international baggage handler safety regulations.</li>
-          <li><strong>Carry-on enforcement:</strong> Emirates and Qatar enforce a 7 kg economy cabin bag limit more strictly than US carriers, especially on full flights.</li>
+          <li><strong>Single-piece limit:</strong> Many airlines restrict individual checked bags to 32 kg (70 lbs), but confirm the operating carrier’s rule for your itinerary.</li>
+          <li><strong>Cabin baggage:</strong> Cabin-bag weight and size limits differ by carrier, route and fare. Check the current cabin-baggage page for your airline.</li>
         </ul>
       </article>
 
@@ -564,7 +578,7 @@
     <p style="color:var(--muted); font-size:0.94rem;">All interactive tools on AirwayBooking.me (baggage checks, time zone math, cost comparisons, and packing checklists) run strictly inside your browser. We do not collect, transmit, or store the trip details, weights, or itineraries you enter.</p>
 
     <h3 style="font-size:1.02rem; margin:16px 0 6px;">2. Cookies &amp; Third-Party Advertising (Google AdSense)</h3>
-    <p style="color:var(--muted); font-size:0.94rem;">Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to AirwayBooking.me and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google Ad Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</p>
+    <p style="color:var(--muted); font-size:0.94rem;">Third-party advertising providers, including Google, may use cookies or similar technologies to deliver and measure ads. Depending on your location and applicable law, you may be asked to make or change advertising-consent choices. You can review Google advertising controls at <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center</a> and learn about industry choices at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>. Review this notice to ensure it accurately describes the services and consent tools actually used on this website.</p>
 
     <h3 style="font-size:1.02rem; margin:16px 0 6px;">3. Accuracy &amp; Liability Disclaimer</h3>
     <p style="color:var(--muted); font-size:0.94rem;">AirwayBooking.me provides general informational tools and estimates only. Airline baggage allowances, overweight fees, fuel prices, and ticket costs change without notice. We make no warranties regarding completeness or real-time accuracy, and we are not liable for airport fees, missed flights, or travel expenses incurred from relying on these calculators.</p>
@@ -604,7 +618,8 @@
     const code = document.getElementById("airlineSelect").value;
     const cabin = document.getElementById("cabinSelect").value;
     const unit = document.getElementById("unitSelect").value;
-    const raw = parseFloat(document.getElementById("bagWeight").value) || 0;
+    const rawValue = parseFloat(document.getElementById("bagWeight").value);
+    const raw = Number.isFinite(rawValue) ? Math.max(0, rawValue) : 0;
 
     const kg = unit === "kg" ? raw : raw * 0.453592;
     const lbs = kg / 0.453592;
@@ -705,7 +720,7 @@
     document.getElementById("driveCost").textContent = "$" + Math.round(driveTotal);
     document.getElementById("flyCost").textContent = "$" + Math.round(flyTotal);
     document.getElementById("cheaperOpt").textContent = driveTotal <= flyTotal ? "Driving" : "Flying";
-    document.getElementById("totalSave").textContent = "$" + Math.round(save);
+    document.getElementById("totalSave").textContent = driveTotal === flyTotal ? "$0 (same cost)" : "$" + Math.round(save) + " difference";
   }
   ["distMiles", "mpg", "gasPrice", "driveExtra", "ticketPrice", "flyExtra", "travelers"].forEach(id => {
     document.getElementById(id).addEventListener("input", updateCost);
@@ -736,7 +751,8 @@
     items.forEach(text => {
       const label = document.createElement("label");
       label.className = "check-item";
-      label.innerHTML = `<input type="checkbox" /> <span>${text}</span>`;
+      label.innerHTML = `<input type="checkbox" /> <span></span>`;
+      label.querySelector("span").textContent = text;
       label.querySelector("input").addEventListener("change", (e) => {
         label.classList.toggle("done", e.target.checked);
       });
