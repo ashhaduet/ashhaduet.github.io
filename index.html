@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirwayBooking Tools — Free Flight, Baggage & Travel Calculators</title>
+  <meta name="description" content="Free travel utility tools: Flight Baggage Weight Converter (kg to lbs), Jet Lag & Time Zone Calculator, and Flight vs Road Trip Cost Estimator." />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1e6fb8;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #0f766e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .nav-wrap {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.2px; }
+    nav a {
+      color: #dbeafe;
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .hero {
+      background: linear-gradient(135deg, #0f4c81 0%, #1e6fb8 100%);
+      color: #fff;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+    .hero p { max-width: 650px; margin: 0 auto; color: #e0f2fe; font-size: 1.05rem; }
+    .container {
+      max-width: 1050px;
+      margin: 32px auto;
+      padding: 0 18px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; }
+    h2 { font-size: 1.4rem; margin-bottom: 8px; color: var(--primary); }
+    h3 { font-size: 1.15rem; margin: 18px 0 8px; color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button.action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.action-btn:hover { background: var(--primary-light); }
+    .result-box {
+      margin-top: 18px;
+      padding: 16px;
+      background: #f0f9ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .guide-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      background: #fafcff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+    }
+    th { background: #eff6ff; color: var(--primary); }
+    .legal-section { font-size: 0.93rem; color: #374151; }
+    .legal-section p { margin-bottom: 10px; }
+    footer {
+      background: #0b2e4d;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 26px 16px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+    footer a { color: #93c5fd; text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">AirwayBooking.me</div>
+    <nav>
+      <a href="#tools">Travel Tools</a>
+      <a href="#guides">Airline Guides</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Free Flight, Baggage & Travel Calculators</h1>
+  <p>Plan smarter trips with instant tools for airline baggage weight conversion, jet lag time differences, and flight vs. road trip cost comparisons.</p>
+</section>
+
+<div class="container" id="tools">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('baggage', this)">Baggage Converter</button>
+    <button class="tab-btn" onclick="showTab('jetlag', this)">Jet Lag & Time Zone</button>
+    <button class="tab-btn" onclick="showTab('tripcost', this)">Flight vs. Road Trip</button>
+  </div>
+
+  <!-- Tool 1: Baggage Weight Converter -->
+  <div id="baggage" class="card tool-panel active">
+    <h2>Airline Baggage Weight Converter (kg ↔ lbs)</h2>
+    <p style="color:var(--muted);">Check if your suitcase meets standard US and international airline limits before heading to the airport.</p>
+    <div class="grid">
+      <div>
+        <label for="bagWeight">Bag Weight</label>
+        <input type="number" id="bagWeight" value="23" step="0.1" />
+      </div>
+      <div>
+        <label for="bagUnit">Unit</label>
+        <select id="bagUnit">
+          <option value="kg">Kilograms (kg)</option>
+          <option value="lbs">Pounds (lbs)</option>
+        </select>
+      </div>
+      <div>
+        <label for="cabinClass">Cabin Class</label>
+        <select id="cabinClass">
+          <option value="economy">Economy (Standard 23 kg / 50 lbs)</option>
+          <option value="business">Business / First (32 kg / 70 lbs)</option>
+        </select>
+      </div>
+    </div>
+    <button class="action-btn" onclick="calcBaggage()">Convert & Check Limit</button>
+    <div id="bagResult" class="result-box">Enter your bag weight and click Convert.</div>
+  </div>
+
+  <!-- Tool 2: Jet Lag & Time Difference -->
+  <div id="jetlag" class="card tool-panel">
+    <h2>Jet Lag & Flight Time Difference Calculator</h2>
+    <p style="color:var(--muted);">Estimate your time zone shift and recommended recovery days after a long-haul flight.</p>
+    <div class="grid">
+      <div>
+        <label for="depOffset">Departure UTC Offset (e.g., -5 for EST)</label>
+        <input type="number" id="depOffset" value="-5" min="-12" max="14" step="0.5" />
+      </div>
+      <div>
+        <label for="arrOffset">Arrival UTC Offset (e.g., 0 for London GMT)</label>
+        <input type="number" id="arrOffset" value="0" min="-12" max="14" step="0.5" />
+      </div>
+      <div>
+        <label for="flightHrs">Flight Duration (hours)</label>
+        <input type="number" id="flightHrs" value="7.5" step="0.5" />
+      </div>
+    </div>
+    <button class="action-btn" onclick="calcJetLag()">Calculate Shift</button>
+    <div id="jetResult" class="result-box">Adjust UTC offsets and click Calculate.</div>
+  </div>
+
+  <!-- Tool 3: Flight vs Road Trip Cost -->
+  <div id="tripcost" class="card tool-panel">
+    <h2>Flight vs. Road Trip Cost Estimator</h2>
+    <p style="color:var(--muted);">Compare flying versus driving for your next trip based on fuel efficiency and ticket prices.</p>
+    <div class="grid">
+      <div>
+        <label for="distanceMiles">One-Way Distance (miles)</label>
+        <input type="number" id="distanceMiles" value="450" />
+      </div>
+      <div>
+        <label for="mpg">Car Fuel Economy (MPG)</label>
+        <input type="number" id="mpg" value="28" />
+      </div>
+      <div>
+        <label for="gasPrice">Gas Price ($ per gallon)</label>
+        <input type="number" id="gasPrice" value="3.50" step="0.05" />
+      </div>
+      <div>
+        <label for="ticketPrice">Round-Trip Flight Ticket ($)</label>
+        <input type="number" id="ticketPrice" value="240" />
+      </div>
+      <div>
+        <label for="travelers">Number of Travelers</label>
+        <input type="number" id="travelers" value="2" min="1" />
+      </div>
+    </div>
+    <button class="action-btn" onclick="calcTrip()">Compare Costs</button>
+    <div id="tripResult" class="result-box">Enter your trip details to compare flying vs. driving.</div>
+  </div>
+
+  <!-- Helpful Content & Guides for SEO / AdSense -->
+  <div class="card" id="guides">
+    <h2>Quick Airline Baggage Allowance Reference</h2>
+    <p style="color:var(--muted);">Standard economy checked-bag limits for major carriers (always verify on your ticket before departure).</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Airline</th>
+          <th>Standard Checked Bag (Economy)</th>
+          <th>Max Linear Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>United Airlines</td><td>50 lbs (23 kg)</td><td>62 in (158 cm)</td></tr>
+        <tr><td>Delta Air Lines</td><td>50 lbs (23 kg)</td><td>62 in (158 cm)</td></tr>
+        <tr><td>American Airlines</td><td>50 lbs (23 kg)</td><td>62 in (158 cm)</td></tr>
+        <tr><td>British Airways</td><td>51 lbs (23 kg)</td><td>90 × 75 × 43 cm</td></tr>
+        <tr><td>Emirates (Weight Concept)</td><td>Up to 30 kg (varies by fare)</td><td>150 cm / 300 cm total</td></tr>
+      </tbody>
+    </table>
+
+    <div class="guide-grid">
+      <div class="guide-item">
+        <h3>Best Days to Book Flights</h3>
+        <p>Historically, booking US domestic flights 1 to 3 months in advance and flying mid-week (Tuesday or Wednesday) offers lower average fares than weekend departures.</p>
+      </div>
+      <div class="guide-item">
+        <h3>Avoiding Overweight Bag Fees</h3>
+        <p>Most major US airlines charge $100+ for bags between 51 and 70 lbs. Weigh your suitcase at home and keep heavy items like chargers or books in your carry-on.</p>
+      </div>
+      <div class="guide-item">
+        <h3>Faster Jet Lag Recovery</h3>
+        <p>Traveling east usually feels harder than traveling west. Drink plenty of water during the flight, avoid heavy caffeine late in the day, and seek morning sunlight upon arrival.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Required AdSense Pages -->
+  <div class="card legal-section" id="about">
+    <h2>About AirwayBooking.me</h2>
+    <p>AirwayBooking.me provides simple, free, browser-based travel calculators and reference guides to help passengers plan flights, estimate baggage weights, and compare trip costs quickly without creating an account.</p>
+  </div>
+
+  <div class="card legal-section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Have a question, feedback, or suggestion for a new travel calculator? Reach out to us at <strong>support@airwaybooking.me</strong>.</p>
+  </div>
+
+  <div class="card legal-section" id="privacy">
+    <h2>Privacy Policy & Terms of Service</h2>
+    <p><strong>Privacy Policy:</strong> AirwayBooking.me does not require registration or store your calculator inputs on any server. All calculations run locally in your browser. Third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads based on your visits to this and other websites. You can manage cookie preferences in your browser settings.</p>
+    <p><strong>Terms of Service:</strong> The tools and reference charts on this website are provided for informational purposes only. Always confirm current baggage fees, fare rules, and travel requirements directly with your airline before departure.</p>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 AirwayBooking.me — Free Travel & Flight Utilities</p>
+  <p>
+    <a href="#tools">Tools</a> |
+    <a href="#about">About</a> |
+    <a href="#contact">Contact</a> |
+    <a href="#privacy">Privacy & Terms</a>
+  </p>
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function calcBaggage() {
+    const val = parseFloat(document.getElementById('bagWeight').value) || 0;
+    const unit = document.getElementById('bagUnit').value;
+    const cls = document.getElementById('cabinClass').value;
+    const kg = unit === 'kg' ? val : val * 0.453592;
+    const lbs = unit === 'lbs' ? val : val * 2.20462;
+    const limitKg = cls === 'economy' ? 23 : 32;
+    const status = kg <= limitKg
+      ? `<span style="color:#0f766e;font-weight:700;">Within standard ${limitKg} kg limit!</span>`
+      : `<span style="color:#b91c1c;font-weight:700;">Overweight by ${(kg - limitKg).toFixed(1)} kg (${((kg - limitKg)*2.20462).toFixed(1)} lbs). Overweight fees may apply.</span>`;
+    document.getElementById('bagResult').innerHTML =
+      `<strong>${kg.toFixed(1)} kg</strong> &nbsp;|&nbsp; <strong>${lbs.toFixed(1)} lbs</strong><br>${status}`;
+  }
+
+  function calcJetLag() {
+    const dep = parseFloat(document.getElementById('depOffset').value) || 0;
+    const arr = parseFloat(document.getElementById('arrOffset').value) || 0;
+    const hrs = parseFloat(document.getElementById('flightHrs').value) || 0;
+    const diff = arr - dep;
+    const absDiff = Math.abs(diff);
+    const direction = diff > 0 ? 'Eastbound (harder adjustment)' : diff < 0 ? 'Westbound (easier adjustment)' : 'Same time zone';
+    const recoveryDays = Math.ceil(absDiff / (diff > 0 ? 1 : 1.5));
+    document.getElementById('jetResult').innerHTML =
+      `<strong>Time Difference:</strong> ${diff >= 0 ? '+' : ''}${diff} hours (${direction})<br>` +
+      `<strong>Flight Duration:</strong> ${hrs} hrs &nbsp;|&nbsp; <strong>Estimated Adjustment:</strong> ~${recoveryDays} day(s)`;
+  }
+
+  function calcTrip() {
+    const dist = parseFloat(document.getElementById('distanceMiles').value) || 0;
+    const mpg = parseFloat(document.getElementById('mpg').value) || 1;
+    const gas = parseFloat(document.getElementById('gasPrice').value) || 0;
+    const ticket = parseFloat(document.getElementById('ticketPrice').value) || 0;
+    const travelers = parseInt(document.getElementById('travelers').value, 10) || 1;
+
+    const roundTripMiles = dist * 2;
+    const driveCost = (roundTripMiles / mpg) * gas;
+    const flyCost = ticket * travelers;
+    const winner = driveCost < flyCost
+      ? `Driving saves <strong>$${(flyCost - driveCost).toFixed(2)}</strong>`
+      : `Flying saves <strong>$${(driveCost - flyCost).toFixed(2)}</strong>`;
+
+    document.getElementById('tripResult').innerHTML =
+      `<strong>Round-Trip Driving Fuel Cost:</strong> $${driveCost.toFixed(2)} (${roundTripMiles} miles)<br>` +
+      `<strong>Round-Trip Flight Cost (${travelers} traveler${travelers > 1 ? 's' : ''}):</strong> $${flyCost.toFixed(2)}<br>` +
+      `<span style="color:#0f766e;">${winner}</span>`;
+  }
+</script>
+</body>
+</html>
